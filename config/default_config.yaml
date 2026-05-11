@@ -1,0 +1,72 @@
+# 飞检证据链索引器默认配置
+# Default Configuration for Inspection Evidence Indexer
+
+# 时间窗口配置（小时）
+time_window:
+  before: 24  # 前推 24 小时
+  after: 24   # 后推 24 小时
+
+# 输出配置
+output:
+  format: both  # cli / excel / both
+  path: ./report.xlsx
+
+# 缺口阈值配置
+gap_thresholds:
+  full: 0.0      # 匹配率 0% 为完全缺失
+  partial: 0.5   # 匹配率 < 50% 为部分缺失
+  suspected: 0.8 # 匹配率 < 80% 为可疑
+
+# 字段映射配置（按台账类型）
+field_mappings:
+  # HIS 医嘱字段映射
+  his_orders:
+    patient_id: 患者ID
+    order_time: 医嘱时间
+    order_content: 医嘱内容
+    order_type: 医嘱类型
+    department: 科室
+    doctor_id: 医生ID
+    order_status: 医嘱状态
+
+  # 计费字段映射
+  billing:
+    patient_id: 患者ID
+    billing_time: 计费时间
+    item_name: 项目名称
+    item_code: 项目编码
+    unit_price: 单价
+    quantity: 数量
+    amount: 金额
+    department: 科室
+    visit_type: 就诊类型
+    insurance_type: 医保类型
+
+  # 护理记录字段映射
+  nursing:
+    patient_id: 患者ID
+    record_time: 记录时间
+    record_type: 记录类型
+    nurse_id: 护士ID
+    department: 科室
+    ward: 病区
+    nursing_level: 护理级别
+    temperature: 体温
+    pulse: 脉搏
+    respiration: 呼吸
+    spo2: 血氧饱和度
+    pain_score: 疼痛评分
+
+  # LIS 检验报告字段映射
+  lis:
+    patient_id: 患者ID
+    test_time: 检验时间
+    test_item: 检验项目
+    test_code: 项目编码
+    result: 结果
+    unit: 单位
+    reference_range: 参考范围
+    result_flag: 结果标识
+    sample_type: 样本类型
+    department: 科室
+    sample_id: 样本号
